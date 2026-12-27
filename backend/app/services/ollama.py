@@ -1,13 +1,21 @@
-﻿import httpx
+﻿
+import httpx
 
 from app.core.config import settings
 
 
 class OllamaService:
-    def __init__(self, transport: httpx.AsyncBaseTransport | None = None):
+    def __init__(
+        self,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ):
         self.base_url = settings.ollama_base_url.rstrip("/")
         self.model = settings.ollama_chat_model
         self.transport = transport
+        self.timeout = httpx.Timeout(
+            timeout=600.0,
+            connect=10.0,
+        )
 
     async def chat(
         self,
@@ -39,7 +47,7 @@ class OllamaService:
 
         async with httpx.AsyncClient(
             transport=self.transport,
-            timeout=120.0,
+            timeout=self.timeout,
         ) as client:
             response = await client.post(
                 f"{self.base_url}/api/chat",

@@ -1,4 +1,5 @@
-﻿from typing import Literal
+﻿
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -100,7 +101,6 @@ class ProcurementStructuredAnalysis(StrictModel):
     )
 
     missing_information: list[str] = Field(
-        min_length=1,
         max_length=50,
     )
 
@@ -129,6 +129,7 @@ class ProcurementStructuredAnalysis(StrictModel):
         "Rejected",
         "Needs more information",
     ] = "Pending"
+
 
 class StructuredProcurementAnalysisResponse(StrictModel):
     model: str

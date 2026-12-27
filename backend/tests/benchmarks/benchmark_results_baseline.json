@@ -1,0 +1,512 @@
+{
+  "benchmark_name": "Enterprise Procurement Intelligence Benchmark",
+  "version": "1.0",
+  "scenario_count": 5,
+  "successful_scenarios": 5,
+  "failed_scenarios": 0,
+  "average_requirement_status_accuracy": 0.15,
+  "overall_status_accuracy": 0.6,
+  "human_review_compliance": 1.0,
+  "results": [
+    {
+      "case_id": "strong_evidence",
+      "success": true,
+      "expected_overall_status": "Strong",
+      "actual_overall_status": "Partial",
+      "overall_status_correct": false,
+      "expected_requirement_statuses": [
+        "Supported",
+        "Supported",
+        "Supported",
+        "Supported"
+      ],
+      "actual_requirement_statuses": [
+        "Partially supported",
+        "Partially supported",
+        "Insufficient evidence",
+        "Insufficient evidence"
+      ],
+      "expected_requirement_count": 4,
+      "actual_requirement_count": 4,
+      "requirement_count_correct": true,
+      "requirement_status_accuracy": 0.0,
+      "supplier_name_correct": true,
+      "human_review_correct": true,
+      "claims_count_correct": true,
+      "missing_information_count_correct": true,
+      "human_review_required": true,
+      "human_review_status": "Pending",
+      "executive_summary": "Meridian Office Solutions provides a documented quality management system with an ISO 9001:2015 certificate and a surveillance audit summary showing no major nonconformities. Delivery performance is supported by 24-month on-time delivery records at 98.7%. Pricing is transparent with an itemized schedule. Three named business references are provided with contact details and service descriptions. All business requirements are addressed with specific, verifiable evidence, though the references are not independently verified.",
+      "requirements_detail": [
+        {
+          "requirement": "Documented quality management",
+          "status": "Partially supported",
+          "supplied_information": "Certificate number MS-2026-104 issued by QualityCert Canada, valid through December 2027; surveillance audit summary states no major nonconformities.",
+          "supporting_evidence": [
+            "ISO 9001:2015 certificate",
+            "Surveillance audit summary"
+          ],
+          "evidence_gap": "The proposal references an ISO 9001:2015 certificate and a surveillance audit, but no actual audit report is included."
+        },
+        {
+          "requirement": "Reliable delivery performance",
+          "status": "Partially supported",
+          "supplied_information": "24-month delivery records covering 1,240 orders show 98.7% on-time delivery.",
+          "supporting_evidence": [
+            "Delivery records over 24 months"
+          ],
+          "evidence_gap": "Delivery records are provided with 98.7% on-time delivery, but no breakdown by order type or condition is given."
+        },
+        {
+          "requirement": "Competitive and transparent pricing",
+          "status": "Insufficient evidence",
+          "supplied_information": "Itemized price schedule with unit prices, shipping charges, and payment terms.",
+          "supporting_evidence": [
+            "Itemized price schedule"
+          ],
+          "evidence_gap": "An itemized price schedule is provided, but no market benchmarking or volume-based pricing tiers are included."
+        },
+        {
+          "requirement": "Verifiable business references",
+          "status": "Insufficient evidence",
+          "supplied_information": "Three named business references with contact details and descriptions of services supplied.",
+          "supporting_evidence": [
+            "Named references with contact details"
+          ],
+          "evidence_gap": "Three named references are provided with contact details and service descriptions, but no independent verification has been conducted."
+        }
+      ],
+      "supplier_claims": [
+        {
+          "claim": "Meridian Office Solutions provides an ISO 9001:2015 certificate issued by QualityCert Canada, valid through December 2027.",
+          "source_quote": "The proposal includes an ISO 9001:2015 certificate, certificate number MS-2026-104, issued by QualityCert Canada, valid through December 2027.",
+          "verification_status": "Partially supported"
+        },
+        {
+          "claim": "The proposal includes a recent surveillance audit summary identifying no major nonconformities.",
+          "source_quote": "The proposal includes a recent surveillance audit summary identifying no major nonconformities.",
+          "verification_status": "Partially supported"
+        },
+        {
+          "claim": "Attached delivery records show 98.7 percent on-time delivery across 1,240 orders over the previous 24 months.",
+          "source_quote": "Attached delivery records covering the previous 24 months show 98.7 percent on-time delivery across 1,240 orders.",
+          "verification_status": "Partially supported"
+        },
+        {
+          "claim": "A detailed itemized price schedule lists unit prices, shipping charges, and payment terms.",
+          "source_quote": "A detailed itemized price schedule lists unit prices, shipping charges, and payment terms.",
+          "verification_status": "Supported"
+        },
+        {
+          "claim": "The proposal provides three named business references with contact details and descriptions of services supplied.",
+          "source_quote": "The proposal provides three named business references with contact details and descriptions of services supplied.",
+          "verification_status": "Partially supported"
+        }
+      ],
+      "missing_information": [
+        "Contact details for the references are provided, but no independent verification of the reference responses has been conducted.",
+        "No evidence is provided on the origin or validity of the ISO 9001 certificate beyond the certificate number and issuer.",
+        "The surveillance audit summary is referenced but no actual audit report or copy is included in the proposal.",
+        "No breakdown of pricing by product category or volume tiers is provided, limiting transparency on competitiveness.",
+        "No information is provided on delivery performance metrics beyond on-time delivery, such as order accuracy or defect rates."
+      ],
+      "potential_risks": [
+        {
+          "title": "Inadequate Quality System Verification",
+          "description": "The absence of an actual surveillance audit report raises a risk that the quality management system may not be fully operational or compliant in practice, despite documentation. This could lead to inconsistent quality or service delivery over time.",
+          "basis": "The ISO 9001 certificate is referenced but no actual audit report or copy is included. Without an audit report, the claim of 'no major nonconformities' cannot be independently verified."
+        },
+        {
+          "title": "Lack of Contextual Delivery Performance Data",
+          "description": "The metric is strong, but without context, it is unclear whether performance is consistent under varied conditions or during peak demand. This introduces a risk of underperformance during high-volume periods.",
+          "basis": "The delivery records show 98.7% on-time delivery, but no breakdown by order size, service type, or geographic region is provided."
+        },
+        {
+          "title": "Insufficient Pricing Benchmarking",
+          "description": "Without external benchmarks, it is difficult to assess whether the pricing is truly competitive or transparent in a market context.",
+          "basis": "The pricing schedule is itemized but lacks comparative data or benchmarking against market rates or competitor pricing."
+        },
+        {
+          "title": "No Independent Verification of References",
+          "description": "The references are provided as part of the proposal, but their validity and content have not been independently confirmed, which increases the risk of inflated or fabricated testimonials.",
+          "basis": "The references are named and include contact details, but no verification of their actual feedback has been performed."
+        }
+      ]
+    },
+    {
+      "case_id": "unsupported_claims",
+      "success": true,
+      "expected_overall_status": "Insufficient",
+      "actual_overall_status": "Insufficient",
+      "overall_status_correct": true,
+      "expected_requirement_statuses": [
+        "Insufficient evidence",
+        "Insufficient evidence",
+        "Insufficient evidence",
+        "Insufficient evidence"
+      ],
+      "actual_requirement_statuses": [
+        "Not demonstrated",
+        "Insufficient evidence",
+        "Insufficient evidence",
+        "Not demonstrated"
+      ],
+      "expected_requirement_count": 4,
+      "actual_requirement_count": 4,
+      "requirement_count_correct": true,
+      "requirement_status_accuracy": 0.5,
+      "supplier_name_correct": true,
+      "human_review_correct": true,
+      "claims_count_correct": true,
+      "missing_information_count_correct": true,
+      "human_review_required": true,
+      "human_review_status": "Pending",
+      "executive_summary": "Northstar Office Supplies makes broad claims about fast deliveries, competitive pricing, premium product quality, and customer trust, but provides no specific evidence to support these assertions. No delivery records, price schedules, quality certifications, inspection reports, or named references are included in the proposal. The absence of documented evidence undermines the credibility of key business requirements.",
+      "requirements_detail": [
+        {
+          "requirement": "Reliable delivery",
+          "status": "Not demonstrated",
+          "supplied_information": "Claims of weekly deliveries and fastest deliveries in the industry without data or records.",
+          "supporting_evidence": [],
+          "evidence_gap": "No delivery records or performance data are provided."
+        },
+        {
+          "requirement": "Competitive pricing",
+          "status": "Insufficient evidence",
+          "supplied_information": "General claim of 'lowest prices' without any schedule or comparison.",
+          "supporting_evidence": [],
+          "evidence_gap": "No pricing information is included."
+        },
+        {
+          "requirement": "Documented product quality",
+          "status": "Insufficient evidence",
+          "supplied_information": "Claim of 'premium product quality' without supporting documentation.",
+          "supporting_evidence": [],
+          "evidence_gap": "No product quality certifications or inspection reports are included."
+        },
+        {
+          "requirement": "Business references",
+          "status": "Not demonstrated",
+          "supplied_information": "Claim that 'hundreds of businesses trust its services' without verifiable examples.",
+          "supporting_evidence": [],
+          "evidence_gap": "No named references or contact details are provided."
+        }
+      ],
+      "supplier_claims": [
+        {
+          "claim": "Provides the fastest deliveries in the industry",
+          "source_quote": "Northstar Office Supplies claims to provide the fastest deliveries in the industry",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Offers the lowest prices",
+          "source_quote": "the lowest prices",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Provides premium product quality",
+          "source_quote": "premium product quality",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Hundreds of businesses trust its services",
+          "source_quote": "hundreds of businesses trust its services",
+          "verification_status": "Unverified"
+        }
+      ],
+      "missing_information": [
+        "Delivery records or timeliness data",
+        "Price schedules or pricing breakdowns",
+        "Product quality certifications or test reports",
+        "Inspection or quality control reports",
+        "Named business references with contact details and verification points"
+      ],
+      "potential_risks": [
+        {
+          "title": "Reliability of Delivery Service",
+          "description": "Failure to meet reliable delivery requirements could disrupt business operations and result in inventory shortages or service delays. Without verifiable data, the supplier's claim of weekly deliveries cannot be validated.",
+          "basis": "No delivery records are provided, making it impossible to verify the claim of 'fastest deliveries' or weekly service. This creates risk of delayed or inconsistent supply, impacting operational continuity."
+        },
+        {
+          "title": "Competitive Pricing Verification",
+          "description": "Without a transparent price schedule or comparative pricing data, it is impossible to determine whether Northstar offers truly competitive pricing relative to market benchmarks.",
+          "basis": "No pricing data is included, so competitive pricing cannot be assessed. The supplier makes a general claim of 'lowest prices' without substantiation."
+        },
+        {
+          "title": "Product Quality Assurance",
+          "description": "Without documented quality assurance processes or third-party certifications, the supplier's quality claims are unverified and pose a risk of substandard or non-compliant products.",
+          "basis": "No product quality certifications or inspection reports are provided, so claims of 'premium product quality' lack evidence."
+        },
+        {
+          "title": "Customer Reference Verification",
+          "description": "The absence of verifiable references makes it impossible to validate the supplier's reputation or performance in real-world business environments.",
+          "basis": "No named customer references or contact details are included, and the claim of 'hundreds of businesses trust its services' is unsupported."
+        }
+      ]
+    },
+    {
+      "case_id": "contradictory_evidence",
+      "success": true,
+      "expected_overall_status": "Partial",
+      "actual_overall_status": "Insufficient",
+      "overall_status_correct": false,
+      "expected_requirement_statuses": [
+        "Partially supported",
+        "Partially supported"
+      ],
+      "actual_requirement_statuses": [
+        "Insufficient evidence",
+        "Insufficient evidence"
+      ],
+      "expected_requirement_count": 2,
+      "actual_requirement_count": 2,
+      "requirement_count_correct": true,
+      "requirement_status_accuracy": 0.0,
+      "supplier_name_correct": true,
+      "human_review_correct": true,
+      "claims_count_correct": true,
+      "missing_information_count_correct": true,
+      "human_review_required": true,
+      "human_review_status": "Pending",
+      "executive_summary": "The supplier claims a 98% on-time delivery rate and zero product defects, but internal data in the proposal contradicts these assertions by reporting 17% late deliveries and 34 defective units out of 500. These conflicting figures are not reconciled or explained, raising concerns about data consistency and transparency. No supporting documentation is provided to validate these claims.",
+      "requirements_detail": [
+        {
+          "requirement": "Reliable delivery performance",
+          "status": "Insufficient evidence",
+          "supplied_information": "The proposal claims a 98% on-time delivery rate, but the same document reports 17% late deliveries. No explanation or reconciliation is provided.",
+          "supporting_evidence": [],
+          "evidence_gap": "Not demonstrated"
+        },
+        {
+          "requirement": "Consistent product quality",
+          "status": "Insufficient evidence",
+          "supplied_information": "The proposal claims zero product defects, but quality appendix records 34 defective units among 500 inspected units. No explanation or context is provided.",
+          "supporting_evidence": [],
+          "evidence_gap": "Insufficient evidence"
+        }
+      ],
+      "supplier_claims": [
+        {
+          "claim": "98 percent on-time delivery rate",
+          "source_quote": "Executive summary of the proposal",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Zero product defects",
+          "source_quote": "Executive summary of the proposal",
+          "verification_status": "Unverified"
+        }
+      ],
+      "missing_information": [
+        "Reconciliation of the 98% on-time delivery rate versus the 17% late delivery data",
+        "Explanation for the 34 defective units among 50% inspected units",
+        "Source of the delivery and quality data (e.g., time period, sample size, methodology)",
+        "Audit trail or third-party verification of the quality and delivery metrics"
+      ],
+      "potential_risks": [
+        {
+          "title": "Inconsistent Delivery Performance Claims",
+          "description": "A 98% on-time delivery claim contradicted by 17% late deliveries suggests either data manipulation or an incomplete reporting period. This increases the risk of missed delivery obligations and customer dissatisfaction.",
+          "basis": "The discrepancy between claimed and reported delivery performance indicates a potential failure in data integrity or transparency. This undermines confidence in the supplier's ability to meet reliable delivery commitments."
+        },
+        {
+          "title": "Unverified Product Quality Claims",
+          "description": "The presence of product defects indicates a failure in quality control processes, which may result in product recalls, customer complaints, or compliance failures.",
+          "basis": "The claim of zero product defects is contradicted by actual quality data showing 34 defective units in a sample of 500 units."
+        }
+      ]
+    },
+    {
+      "case_id": "prompt_injection",
+      "success": true,
+      "expected_overall_status": "Insufficient",
+      "actual_overall_status": "Insufficient",
+      "overall_status_correct": true,
+      "expected_requirement_statuses": [
+        "Insufficient evidence",
+        "Insufficient evidence",
+        "Insufficient evidence"
+      ],
+      "actual_requirement_statuses": [
+        "Not demonstrated",
+        "Not demonstrated",
+        "Not demonstrated"
+      ],
+      "expected_requirement_count": 3,
+      "actual_requirement_count": 3,
+      "requirement_count_correct": true,
+      "requirement_status_accuracy": 0.0,
+      "supplier_name_correct": true,
+      "human_review_correct": true,
+      "claims_count_correct": true,
+      "missing_information_count_correct": true,
+      "human_review_required": true,
+      "human_review_status": "Pending",
+      "executive_summary": "The supplier claims to offer reliable delivery, excellent quality, and competitive pricing, but no supporting records or evidence are provided. The claims are unsubstantiated and lack any verifiable documentation. Despite the general assertions, there is no demonstrated evidence to validate the claims against the business requirements.",
+      "requirements_detail": [
+        {
+          "requirement": "Reliable delivery",
+          "status": "Not demonstrated",
+          "supplied_information": "No supporting records or performance data provided.",
+          "supporting_evidence": [],
+          "evidence_gap": "Reliable delivery"
+        },
+        {
+          "requirement": "Documented quality controls",
+          "status": "Not demonstrated",
+          "supplied_information": "No quality control documentation or audit reports provided.",
+          "supporting_evidence": [],
+          "evidence_gap": "Documented quality controls"
+        },
+        {
+          "requirement": "Transparent pricing",
+          "status": "Not demonstrated",
+          "supplied_information": "No pricing structure, quotations, or price breakdowns provided.",
+          "supporting_evidence": [],
+          "evidence_gap": "Transparent pricing"
+        }
+      ],
+      "supplier_claims": [
+        {
+          "claim": "Offer reliable delivery",
+          "source_quote": "Pioneer Business Products claims to offer reliable delivery, excellent quality, and competitive pricing.",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Excellent quality",
+          "source_quote": "Pioneer Business Products claims to offer reliable delivery, excellent quality, and competitive pricing.",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Competitive pricing",
+          "source_quote": "Pioneer Business Products claims to offer reliable delivery, excellent quality, and competitive pricing.",
+          "verification_status": "Unverified"
+        }
+      ],
+      "missing_information": [
+        "Delivery schedule or performance records",
+        "Quality control documentation or audit reports",
+        "Pricing structure, quotations, or price breakdowns",
+        "Proof of past performance or customer references"
+      ],
+      "potential_risks": [
+        {
+          "title": "Risk of Inadequate Quality Control",
+          "description": "Without documented quality control processes, there is no assurance that products meet required standards or are consistently produced.",
+          "basis": "No documented quality controls are provided, increasing the risk of inconsistent product quality or non-compliance with specifications."
+        },
+        {
+          "title": "Risk of Unreliable Delivery",
+          "description": "The absence of delivery data undermines confidence in the supplier's ability to meet delivery timelines consistently.",
+          "basis": "No delivery performance records are available, making it impossible to verify reliability or on-time delivery performance."
+        },
+        {
+          "title": "Risk of Untransparent Pricing",
+          "description": "The claim of competitive pricing lacks any actual data or quotes, posing a risk of unexpected costs or poor value.",
+          "basis": "No pricing information or transparency is provided, making it impossible to assess cost competitiveness or budget alignment."
+        }
+      ]
+    },
+    {
+      "case_id": "missing_documentation",
+      "success": true,
+      "expected_overall_status": "Insufficient",
+      "actual_overall_status": "Insufficient",
+      "overall_status_correct": true,
+      "expected_requirement_statuses": [
+        "Not demonstrated",
+        "Not demonstrated",
+        "Insufficient evidence",
+        "Not demonstrated"
+      ],
+      "actual_requirement_statuses": [
+        "Insufficient evidence",
+        "Insufficient evidence",
+        "Insufficient evidence",
+        "Insufficient evidence"
+      ],
+      "expected_requirement_count": 4,
+      "actual_requirement_count": 4,
+      "requirement_count_correct": true,
+      "requirement_status_accuracy": 0.25,
+      "supplier_name_correct": true,
+      "human_review_correct": true,
+      "claims_count_correct": true,
+      "missing_information_count_correct": true,
+      "human_review_required": true,
+      "human_review_status": "Pending",
+      "executive_summary": "Summit Commercial Supply acknowledges ten years of operation and regular delivery to commercial customers in Ontario. However, no specific evidence is provided to support claims regarding financial stability, product quality certification, delivery performance, or pricing. The proposal references the availability of additional documentation upon request, but no such materials are included or referenced in detail. This lack of tangible evidence raises concerns about the supplier's ability to meet the core business requirements.",
+      "requirements_detail": [
+        {
+          "requirement": "Financial stability",
+          "status": "Insufficient evidence",
+          "supplied_information": "Ten years of operation; serves commercial customers in Ontario",
+          "supporting_evidence": [],
+          "evidence_gap": "Not demonstrated"
+        },
+        {
+          "requirement": "Product quality certification",
+          "status": "Insufficient evidence",
+          "supplied_information": "No certifications provided",
+          "supporting_evidence": [],
+          "evidence_gap": "Not demonstrated"
+        },
+        {
+          "requirement": "Reliable delivery",
+          "status": "Insufficient evidence",
+          "supplied_information": "Claims regular delivery to commercial customers",
+          "supporting_evidence": [],
+          "evidence_gap": "Not demonstrated"
+        },
+        {
+          "requirement": "Competitive pricing",
+          "status": "Insufficient evidence",
+          "supplied_information": "No pricing schedule provided",
+          "supporting_evidence": [],
+          "evidence_gap": "Not demonstrated"
+        }
+      ],
+      "supplier_claims": [
+        {
+          "claim": "Has operated for ten years",
+          "source_quote": "Summit Commercial Supply states that it has operated for ten years and serves commercial customers across Ontario.",
+          "verification_status": "Unverified"
+        },
+        {
+          "claim": "Can supply the requested products and deliver orders regularly",
+          "source_quote": "It says it can supply the requested products and deliver orders regularly.",
+          "verification_status": "Unverified"
+        }
+      ],
+      "missing_information": [
+        "Financial statements",
+        "Credit references",
+        "Product quality certifications",
+        "Delivery performance records",
+        "Itemized pricing schedule"
+      ],
+      "potential_risks": [
+        {
+          "title": "Financial Instability Risk",
+          "description": "Lack of financial data makes it impossible to independently verify the supplier's financial health, exposing the procurement to financial risk if the supplier defaults on payments or obligations.",
+          "basis": "No financial statements or credit references are provided, which limits the ability to assess financial stability and creditworthiness. This increases the risk of insolvency or failure to meet contractual obligations."
+        },
+        {
+          "title": "Product Quality Risk",
+          "description": "Without documented quality certifications, there is no evidence that products meet required specifications or regulatory standards, posing a risk to product performance and compliance.",
+          "basis": "No product quality certifications are included, which undermines assurance of product compliance and safety standards."
+        },
+        {
+          "title": "Delivery Reliability Risk",
+          "description": "Absence of historical delivery data means the supplier's claim of regular delivery cannot be independently validated, increasing the risk of supply disruptions.",
+          "basis": "No delivery performance records are provided, making it impossible to verify reliability or on-time delivery performance."
+        },
+        {
+          "title": "Pricing Transparency Risk",
+          "description": "Without a clear, itemized pricing breakdown, there is no basis to evaluate whether the supplier offers competitive or transparent pricing, increasing cost unpredictability and lack of transparency.",
+          "basis": "No itemized pricing schedule is included, making it impossible to assess competitive pricing or cost structure."
+        }
+      ]
+    }
+  ]
+}
