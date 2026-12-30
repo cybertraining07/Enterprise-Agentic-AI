@@ -22,6 +22,7 @@ class OllamaService:
         prompt: str,
         system_prompt: str | None = None,
         response_format: str | dict | None = None,
+        options: dict | None = None,
     ) -> str:
         messages = []
 
@@ -44,6 +45,9 @@ class OllamaService:
 
         if response_format is not None:
             payload["format"] = response_format
+
+        if options is not None:
+            payload["options"] = options
 
         async with httpx.AsyncClient(
             transport=self.transport,
