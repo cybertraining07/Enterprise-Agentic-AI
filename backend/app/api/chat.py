@@ -2,7 +2,6 @@
 
 from fastapi import APIRouter, HTTPException
 
-from app.core.config import settings
 from app.models.chat import ChatRequest, ChatResponse
 from app.services.ollama import OllamaService
 
@@ -17,18 +16,18 @@ async def chat(request: ChatRequest):
         answer = await service.chat(request.prompt)
 
         return ChatResponse(
-            model=settings.ollama_chat_model,
+            model=service.model,
             response=answer,
         )
 
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail=f"Unable to communicate with the local AI service: {exc}",
+            detail=f"Unable to communicate with the AI service: {exc}",
         ) from exc
 
     except (KeyError, ValueError) as exc:
         raise HTTPException(
             status_code=502,
-            detail="The local AI service returned an unexpected response.",
+            detail="The AI service returned an unexpected response.",
         ) from exc

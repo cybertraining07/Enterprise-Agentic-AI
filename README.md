@@ -272,7 +272,30 @@ ollama list
 
 The embedding model setting is reserved for planned retrieval functionality unless used by a future integration.
 
+### Optional: Configure Nebius Token Factory
 
+The application also supports Nebius Token Factory as an alternative cloud AI provider.
+
+Ollama remains the default provider. To use Nebius, update the following settings in your local `.env` file:
+
+```text
+AI_PROVIDER=nebius
+NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1
+NEBIUS_API_KEY=your_nebius_api_key
+NEBIUS_CHAT_MODEL=your_enabled_nebius_model
+```
+
+Replace the placeholder values with credentials and a model identifier available to your Nebius account.
+
+**Security:** Keep your API key in `.env`. Never commit API keys or publish them in source code, screenshots, or logs.
+
+To switch back to local inference:
+
+```text
+AI_PROVIDER=ollama
+```
+
+Nebius usage is subject to your account's available credits, billing arrangements, and model access.
 
 \### 6. Start the API
 

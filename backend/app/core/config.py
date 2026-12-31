@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+﻿
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -11,9 +12,20 @@ class Settings(BaseSettings):
     app_env: str = "development"
     debug: bool = True
 
+    # AI provider selection
+    ai_provider: str = "ollama"
+
+    # Local Ollama configuration
     ollama_base_url: str = "http://localhost:11434"
     ollama_chat_model: str = "qwen3:4b-openhands"
     ollama_embedding_model: str = "nomic-embed-text"
+
+    # Nebius Token Factory configuration
+    nebius_base_url: str = (
+        "https://api.tokenfactory.nebius.com/v1"
+    )
+    nebius_api_key: str = ""
+    nebius_chat_model: str = ""
 
     model_config = SettingsConfigDict(
         env_file=str(PROJECT_ROOT / ".env"),

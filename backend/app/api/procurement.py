@@ -1,4 +1,4 @@
-﻿import httpx
+import httpx
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
@@ -25,6 +25,17 @@ MAX_PROPOSAL_CHARACTERS = 15000
 
 router = APIRouter(prefix="/api/v1/procurement", tags=["Procurement"])
 
+def _get_active_model(agent) -> str:
+    service = getattr(agent, "ollama", None)
+
+    if service is not None and getattr(service, "model", None):
+        return service.model
+
+    if settings.ai_provider.strip().lower() == "nebius":
+        return settings.nebius_chat_model
+
+    return settings.ollama_chat_model
+
 
 @router.post("/analyze", response_model=ProcurementAnalysisResponse)
 async def analyze_supplier(request: ProcurementAnalysisRequest):
@@ -39,14 +50,14 @@ async def analyze_supplier(request: ProcurementAnalysisRequest):
 
         return ProcurementAnalysisResponse(
             supplier_name=request.supplier_name,
-            model=settings.ollama_chat_model,
+            model=_get_active_model(agent),
             analysis=analysis,
         )
 
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="The local AI service could not complete the analysis.",
+            detail="The AI service could not complete the analysis.",
         ) from exc
 
 
@@ -67,7 +78,7 @@ async def analyze_supplier_structured(
         )
 
         return StructuredProcurementAnalysisResponse(
-            model=settings.ollama_chat_model,
+            model=_get_active_model(agent),
             analysis=analysis,
         )
 
@@ -80,7 +91,7 @@ async def analyze_supplier_structured(
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="The local AI service could not complete the analysis.",
+            detail="The AI service could not complete the analysis.",
         ) from exc
 
 
@@ -130,7 +141,7 @@ async def analyze_supplier_document(
             "supplier_name": supplier_name,
             "filename": document["filename"],
             "file_type": document["file_type"],
-            "model": settings.ollama_chat_model,
+            "model": _get_active_model(agent),
             "analysis": analysis,
         }
 
@@ -143,7 +154,7 @@ async def analyze_supplier_document(
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail="The local AI service could not complete the analysis.",
+            detail="The AI service could not complete the analysis.",
         ) from exc
 
     finally:

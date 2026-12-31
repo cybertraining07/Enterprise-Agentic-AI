@@ -105,9 +105,7 @@ class MockOllama:
 
 
 @pytest.mark.asyncio
-
-
-async def test_structured_agent_rejects_altered_source_quote():
+async def test_structured_agent_corrects_altered_source_quote():
     data = valid_response()
     data["supplier_claims"][0]["source_quote"] = (
         "We promise weekly deliveries"
@@ -115,29 +113,26 @@ async def test_structured_agent_rejects_altered_source_quote():
 
     mock = MockOllama([
         json.dumps(data),
-        json.dumps({
-            "corrections": {
-                "0": "We promise weekly deliveries"
-            }
-        }),
+        json.dumps({"corrections": {"0": 0}}),
     ])
     agent = StructuredProcurementAgent(ollama=mock)
 
-    with pytest.raises(
-        StructuredAnalysisError,
-        match="does not match the original proposal",
-    ):
-        await agent.analyze(
-            supplier_name="Northstar Office Supplies",
-            requirements="Reliable delivery",
-            proposal_text="We provide weekly deliveries.",
-        )
+    result = await agent.analyze(
+        supplier_name="Northstar Office Supplies",
+        requirements="Reliable delivery",
+        proposal_text="We provide weekly deliveries.",
+    )
+
+    assert result.supplier_claims[0].source_quote == (
+        "We provide weekly deliveries."
+    )
+
+
+
 
 
 @pytest.mark.asyncio
-
-
-async def test_structured_agent_rejects_invented_source_quote():
+async def test_structured_agent_rejects_invalid_source_sentence_index():
     data = valid_response()
     data["supplier_claims"][0]["source_quote"] = (
         "We guarantee daily deliveries."
@@ -145,23 +140,22 @@ async def test_structured_agent_rejects_invented_source_quote():
 
     mock = MockOllama([
         json.dumps(data),
-        json.dumps({
-            "corrections": {
-                "0": "We guarantee daily deliveries."
-            }
-        }),
+        json.dumps({"corrections": {"0": 99}}),
     ])
     agent = StructuredProcurementAgent(ollama=mock)
 
     with pytest.raises(
         StructuredAnalysisError,
-        match="does not match the original proposal",
+        match="selected sentence index.*invalid",
     ):
         await agent.analyze(
             supplier_name="Northstar Office Supplies",
             requirements="Reliable delivery",
             proposal_text="We promise weekly deliveries.",
         )
+
+
+
 
 
 @pytest.mark.asyncio
@@ -309,3 +303,32 @@ async def test_structured_agent_returns_validated_assessment():
     assert "missing_information" in mock.received_format["required"]
     assert "potential_risks" in mock.received_format["required"]
     assert "recommended_next_steps" in mock.received_format["required"]
+
+@pytest.mark.asyncio
+async def test_quote_correction_preserves_abbreviations_and_decimal_numbers():
+    data = valid_response()
+    data["supplier_claims"][0]["source_quote"] = (
+        "We guarantee daily deliveries."
+    )
+
+    proposal = (
+        "Northstar Office Supplies Ltd. supplies office products. "
+        "pricing starts at $12.50 per unit. "
+        "We provide weekly deliveries."
+    )
+
+    mock = MockOllama([
+        json.dumps(data),
+        json.dumps({"corrections": {"0": 2}}),
+    ])
+    agent = StructuredProcurementAgent(ollama=mock)
+
+    result = await agent.analyze(
+        supplier_name="Northstar Office Supplies",
+        requirements="Reliable delivery",
+        proposal_text=proposal,
+    )
+
+    assert result.supplier_claims[0].source_quote == (
+        "We provide weekly deliveries."
+    )
