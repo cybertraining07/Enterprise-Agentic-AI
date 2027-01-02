@@ -14,18 +14,16 @@ The evaluation focuses on distinguishing supplier claims from documentary eviden
 
 
 
-\## Regression Tests
-
-
+## Regression Tests
 
 The backend test suite currently reports:
 
+- **49 tests passed**
+- **2 non-blocking deprecation warnings**
 
-
-\- \*\*49 tests passed\*\*
-
-\- \*\*1 non-blocking deprecation warning\*\*
-
+The warnings concern an unset `pytest-asyncio` fixture loop-scope configuration
+and Starlette's deprecated integration with `httpx` in `TestClient`.
+Neither warning currently causes test failures.
 
 
 Run from the `backend` directory:
