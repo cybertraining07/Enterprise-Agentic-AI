@@ -10,3 +10,6 @@ data/*
 
 # Local installed-package snapshot
 backend/requirements-installed.txt
+
+# Local OpenTelemetry trace output
+backend/trace-results/
