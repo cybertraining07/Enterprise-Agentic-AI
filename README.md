@@ -82,6 +82,8 @@ The structured assessment includes requirement statuses, supplied information, s
 
 ## Architecture
 
+## Architecture
+
 ```text
 Client
   |
@@ -96,19 +98,26 @@ FastAPI
   Structured Procurement Agent
          |
          v
-    Ollama Service
+     AI Provider Service
          |
-         v
-  Local or Hosted Language Model
-         |
-         v
-  Structured Output Validation
-         |
-         v
-  Procurement Assessment
-         |
-         v
-  Human Review
+         +-------------------+
+         |                   |
+         v                   v
+    Local Ollama       Nebius Token Factory
+         |                   |
+         v                   v
+    Local Model         Hosted Model
+         |                   |
+         +---------+---------+
+                   |
+                   v
+       Structured Output Validation
+                   |
+                   v
+       Procurement Assessment
+                   |
+                   v
+              Human Review
 ```
 
 The procurement agent validates model-generated structured output and applies deterministic safeguards to selected evidence-classification cases. These safeguards complement model analysis; they do not replace human verification.
