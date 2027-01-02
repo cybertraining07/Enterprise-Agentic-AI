@@ -23,3 +23,4 @@ backend/app/services/*.before-*
 
 # Historical local benchmark outputs
 backend/benchmark-results/
+backend/app/core/*.before-*
