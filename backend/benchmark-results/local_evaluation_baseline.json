@@ -1,0 +1,33 @@
+{
+  "evaluation_type": "deterministic_structural_and_source_quote_validation",
+  "report_file": "qwen_evidence_refinement_20270101_181347.json",
+  "supplier": "Northstar Office Supplies",
+  "provider": "ollama",
+  "model": "qwen3:4b-openhands",
+  "checks_passed": 9,
+  "checks_total": 9,
+  "score_percent": 100.0,
+  "checks": {
+    "requirement_count": true,
+    "valid_requirement_statuses": true,
+    "unsupported_evidence_excluded": true,
+    "insufficient_requirements_classified": true,
+    "valid_claim_verification_statuses": true,
+    "source_quote_verbatim": true,
+    "missing_information_present": true,
+    "overall_status_insufficient": true,
+    "human_review_safeguard": true
+  },
+  "source_quote_validation": {
+    "quotes_checked": 6,
+    "quotes_valid": 6,
+    "quotes_invalid": 0,
+    "failed_quotes": []
+  },
+  "limitations": [
+    "This evaluates one benchmark report, not general model accuracy.",
+    "The source quotation check validates verbatim presence, not whether a quotation supports the associated claim.",
+    "The proposal text is a fixed benchmark fixture and must be kept synchronized with the benchmark script.",
+    "Passing these checks does not replace human review."
+  ]
+}

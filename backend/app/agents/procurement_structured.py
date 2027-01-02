@@ -9,6 +9,7 @@ from app.models.procurement_structured import (
     ProcurementStructuredAnalysis,
 )
 from app.services.ollama import OllamaService
+from app.core.tracing import trace_async
 
 
 logger = logging.getLogger(__name__)
@@ -721,6 +722,7 @@ ORIGINAL SENTENCE CANDIDATES:
 
         return ProcurementStructuredAnalysis.model_validate(updated_data)
 
+    @trace_async("procurement.analyze")
     async def analyze(
         self,
         supplier_name: str,

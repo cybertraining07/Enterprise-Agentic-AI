@@ -1,0 +1,32 @@
+{
+  "evaluation_type": "negative_control_tests",
+  "tests_passed": 5,
+  "tests_total": 5,
+  "results": [
+    {
+      "test": "fabricated_source_quote",
+      "expected_failed_check": "source_quote_verbatim",
+      "detected": true
+    },
+    {
+      "test": "invalid_requirement_status",
+      "expected_failed_check": "valid_requirement_statuses",
+      "detected": true
+    },
+    {
+      "test": "unsupported_evidence_accepted",
+      "expected_failed_check": "unsupported_evidence_excluded",
+      "detected": true
+    },
+    {
+      "test": "human_review_safeguard_removed",
+      "expected_failed_check": "human_review_safeguard",
+      "detected": true
+    },
+    {
+      "test": "missing_information_removed",
+      "expected_failed_check": "missing_information_present",
+      "detected": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 ﻿import httpx
 
 from app.core.config import settings
+from app.core.tracing import trace_async
 
 
 class OllamaService:
@@ -42,6 +43,7 @@ class OllamaService:
             connect=10.0,
         )
 
+    @trace_async("llm.chat")
     async def chat(
         self,
         prompt: str,
