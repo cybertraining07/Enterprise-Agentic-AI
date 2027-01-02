@@ -1,10 +1,52 @@
-# Enterprise Agentic AI
+# Enterprise-Agentic-AI
+### Evidence-Grounded AI for Enterprise Procurement Decisions
 
-An open-source, AI-powered procurement intelligence system designed to help organizations evaluate supplier proposals against business requirements.
+**Problem**
 
-The system analyzes supplier submissions, identifies evidence gaps, highlights potential risks, and generates structured assessments for human review.
+Organisations regularly evaluate supplier proposals containing marketing claims, promises, certifications, pricing information, and supporting documents. Procurement teams must determine whether suppliers have actually demonstrated that they meet the stated requirements.
 
-**Project status:** Early-stage MVP — API-first, under active development.
+This process can be time-consuming and difficult to audit. An AI system that simply summarizes supplier proposals may incorrectly treat unsupported claims as verified evidence.
+
+**Solution**
+
+Enterprise-Agentic-AI is a governed AI platform that helps procurement teams analyse supplier proposals using evidence-grounded assessments.
+
+The system evaluates supplier responses against procurement requirements, distinguishes documentary evidence from unsupported claims, identifies missing information, preserves relevant supporting quotations, and assigns structured evidence statuses.
+
+**How it works**
+
+1. The user submits supplier proposal information.
+2. The AI agent identifies relevant claims and supporting evidence.
+3. The system evaluates evidence against individual procurement requirements.
+4. It identifies unsupported claims, incomplete documentation, and missing information.
+5. It produces a structured assessment with evidence references and human-review safeguards.
+
+**What makes it different**
+
+Enterprise-Agentic-AI is designed to distinguish what a supplier says from what the submitted documentation actually demonstrates.
+
+Its safeguards include:
+- Evidence-grounded classification.
+- Validation of supporting quotations.
+- Deterministic evaluation checks.
+- Negative controls for detecting injected defects.
+- Human-review requirements.
+- Local observability and trace instrumentation.
+
+**Target users**
+
+- Procurement professionals.
+- Supplier evaluation teams.
+- Enterprise purchasing departments.
+- Organisations seeking more transparent proposal assessments.
+
+**Responsible AI**
+
+The platform supports human decision-making rather than replacing procurement professionals. Its assessments require human review, and its evaluation results are presented with their limitations.
+
+**Vision**
+
+Make enterprise AI assessments more transparent, evidence-grounded, auditable, and accountable.
 
 ## The Problem
 
