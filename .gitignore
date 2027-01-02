@@ -13,3 +13,13 @@ backend/requirements-installed.txt
 
 # Local OpenTelemetry trace output
 backend/trace-results/
+
+# Local recovery backups
+backend/app/agents/*.before-*
+backend/app/agents/*.base-recovery
+backend/app/agents/*.reconstructed
+backend/app/agents/*.recovery-backup
+backend/app/services/*.before-*
+
+# Historical local benchmark outputs
+backend/benchmark-results/
