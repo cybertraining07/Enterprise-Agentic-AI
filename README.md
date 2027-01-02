@@ -48,12 +48,6 @@ The platform supports human decision-making rather than replacing procurement pr
 
 Make enterprise AI assessments more transparent, evidence-grounded, auditable, and accountable.
 
-## The Problem
-
-Organizations evaluating suppliers often receive proposals containing broad promises but limited supporting evidence.
-
-Manually comparing proposals against procurement requirements can be time-consuming and inconsistent. Enterprise Agentic AI aims to make this process more structured, transparent, and evidence-focused.
-
 ## Current Features
 
 - Supplier proposal analysis against defined procurement requirements.
@@ -220,7 +214,7 @@ The system:
 
 Its output is decision support, not a substitute for procurement due diligence.
 
-## ## Testing and Evaluation
+## Testing and Evaluation
 
 The backend test suite currently reports **49 passing tests** and **2 non-blocking deprecation warnings**.
 
