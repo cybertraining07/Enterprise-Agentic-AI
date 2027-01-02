@@ -331,6 +331,17 @@ STEP 4 — ASSIGN EXACTLY ONE CLASSIFICATION:
    claim, promise, description, document, or supporting information
    addressing the requirement.
 
+IMPORTANT — QUALITY CERTIFICATION CLASSIFICATION:
+
+- When a requirement asks for a verified quality management certification, distinguish between a supplier making a relevant quality-related statement and supplying documentary certification evidence.
+- If the supplier makes a relevant quality-related statement or claims to maintain quality standards, but explicitly states that its certification is not included or provides no certification document, classify the requirement as Insufficient evidence, not Not demonstrated.
+- Do not require the supplier to explicitly claim that it holds a particular certification before using Insufficient evidence. A relevant quality-related statement combined with an identified missing certification document is sufficient to establish that the requirement has been addressed but remains unsupported.
+- If an actual certificate is attached and identifies the supplier or certifying body, it constitutes meaningful documentary evidence, even if essential verification details are missing.
+- If an attached certificate identifies the supplier or certifying body but lacks essential details such as expiry date, certification scope, or validity information, classify the requirement as Partially supported, not Insufficient evidence.
+- IMPORTANT CLASSIFICATION PRECEDENCE: An attached but incomplete certificate MUST be classified as Partially supported when it provides meaningful evidence relevant to the certification requirement. Missing expiry dates, scope details, or independent verification do not downgrade that classification to Insufficient evidence.
+- Reserve Insufficient evidence for cases where relevant claims or statements exist but no meaningful supporting documentary certification evidence has actually been supplied.
+- Do not classify an attached but incomplete certificate as Insufficient evidence merely because it cannot establish every aspect of the requirement.
+- Never describe an unattached or absent certificate as supporting documentary evidence.
 The absence of supporting documentation alone does not establish
 that a requirement is Not demonstrated if a relevant claim exists.
 
@@ -778,7 +789,7 @@ not merely whether the supplier mentions or describes it.
 1. ATTACHED AND EXAMINABLE:
 
    - If the proposal explicitly includes an attached report, certificate,
-     schedule, or record, treat its described contents as supplied
+     schedule, or record, treat its described contents as suppliedG
      documentary evidence.
    - Do not incorrectly describe an explicitly attached document as
      missing.
