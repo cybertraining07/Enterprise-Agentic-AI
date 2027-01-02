@@ -770,19 +770,93 @@ IMPORTANT — SUPPLIER-REPORTED INFORMATION VS DOCUMENTARY EVIDENCE:
 - Only material actually provided in the proposal may be treated as
   supplied documentary evidence.
 
-3. Check for contradictions between relevant statements and records..
+ATTACHED DOCUMENT VS UNATTACHED DOCUMENT — CRITICAL RULE:
+
+Determine whether a document is actually included in the proposal,
+not merely whether the supplier mentions or describes it.
+
+1. ATTACHED AND EXAMINABLE:
+
+   - If the proposal explicitly includes an attached report, certificate,
+     schedule, or record, treat its described contents as supplied
+     documentary evidence.
+   - Do not incorrectly describe an explicitly attached document as
+     missing.
+   - If the evidence is relevant and contains no material contradiction,
+     classify the requirement as Supported.
+
+   Example:
+   "The attached delivery performance report records 98% on-time
+   delivery across 1,000 orders and includes reporting-period
+   calculations."
+
+   Classification: Supported.
+
+2. REFERENCED BUT NOT ATTACHED:
+
+   - If the supplier says an internal record exists but explicitly
+     states that it has not been attached, included, or provided,
+     the record is not documentary evidence.
+   - The supplier-reported figure belongs in supplied_information,
+     not supporting_evidence.
+   - Identify the absent document in evidence_gap and missing_information.
+   - Do not classify the requirement as Partially supported merely
+     because the supplier describes the contents of the missing record.
+
+   Example:
+   "Our internal delivery log records 92% on-time delivery.
+   The delivery log has not been attached."
+
+   Classification: Insufficient evidence.
+
+3. ATTACHED BUT INCOMPLETE:
+
+   - If an actual document is attached but lacks important details
+     needed to verify the requirement, it is meaningful but incomplete
+     documentary evidence.
+   - Describe what the attached document actually establishes and
+     identify the missing details.
+   - Do not classify an attached but incomplete document as Not
+     demonstrated merely because some verification details are absent.
+
+   Example:
+   An attached certification document identifies the supplier and
+   certifying body but omits its expiry date and certification scope.
+
+   Classification: Partially supported.
+
+IMPORTANT CLASSIFICATION EXAMPLES:
+
+- A delivery guarantee or promise without delivery records:
+  Insufficient evidence.
+- A quality-management or certification claim without the relevant
+  certificate being supplied:
+  Insufficient evidence.
+- A supplier-reported delivery figure from an explicitly unattached
+  internal log:
+  Insufficient evidence.
+- An attached delivery report that contradicts the supplier's
+  delivery claim:
+  Partially supported.
+- An attached certificate with incomplete verification details:
+  Partially supported.
+- An attached, relevant, sufficiently detailed document without
+  material contradiction:
+  Supported.
+
+Do not classify an unattached document as partially supported
+merely because the supplier describes its contents.
+
+3. Check for contradictions between relevant statements and records.
 
 CLASSIFICATION REMINDERS:
 
 - Relevant claim without adequate evidence:
   Insufficient evidence.
-
 - Relevant evidence that is incomplete or contradicted:
   Partially supported.
-
 - No requirement-specific information at all:
   Not demonstrated.
-
 - Specific relevant evidence without material contradiction:
   Supported.
 
@@ -897,7 +971,6 @@ Do not invent supporting evidence.
 
 Human review must remain required and Pending.
 """
-
         raw_response = await self.ollama.chat(
             prompt=prompt,
             system_prompt=self.SYSTEM_PROMPT,
@@ -953,6 +1026,7 @@ Human review must remain required and Pending.
                             "not provided",
                         )
                     )
+
                     if (
                         (is_supplier_reported and is_unattached)
                         or refers_to_missing_document(
