@@ -180,7 +180,7 @@ Its output is decision support, not a substitute for procurement due diligence.
 
 ## Testing and Evaluation
 
-The backend test suite currently contains **49 passing tests**.
+The backend test suite currently reports **49 passing tests** and one non-blocking deprecation warning.
 
 Run the tests from the backend directory:
 
@@ -188,9 +188,17 @@ Run the tests from the backend directory:
 pytest -q
 ```
 
-A synthetic evidence-refinement benchmark was also run using the configured local Qwen model. In that test, the system correctly classified requirements with missing supporting documentation as insufficient evidence and retained the human-review requirement.
+An eight-case synthetic evidence-quality benchmark was run using the configured local Ollama model (`qwen3:4b-openhands`). All eight scenarios passed, covering supported, partially supported, insufficient evidence, and not demonstrated classifications.
 
-This is an initial targeted benchmark, not a comprehensive evaluation of model accuracy or production performance.
+Additional evaluation checks reported:
+
+- **9/9** deterministic evaluation checks passed.
+- **6/6** evaluated quotations passed validation.
+- **5/5** injected defects detected by negative controls.
+
+The backend also includes local OpenTelemetry tracing for procurement analysis and LLM interactions. Future AGI platform export is not yet implemented.
+
+For detailed results, benchmark scenarios, reproducibility instructions, tracing details, and limitations, see [Evaluation and Observability](docs/EVALUATION.md).
 
 ## Current Limitations
 
