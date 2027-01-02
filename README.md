@@ -126,10 +126,10 @@ The procurement agent validates model-generated structured output and applies de
 
 ### Prerequisites
 
-- Python
+- Python 3.13
 - Git
-- Ollama for local inference
-- A compatible Ollama model
+- [Ollama](https://ollama.com/download) for local inference
+- An Ollama-compatible chat model
 
 ### 1. Clone the repository
 
@@ -151,7 +151,17 @@ python -m venv .venv
 pip install -r backend\requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Install and configure Ollama
+
+Install Ollama and make sure its service is running.
+
+Download the public Qwen3 chat model:
+
+```powershell
+ollama pull qwen3:4b
+```
+
+### 5. Configure environment variables
 
 Copy the example environment file:
 
@@ -159,18 +169,34 @@ Copy the example environment file:
 Copy-Item .env.example .env
 ```
 
-Review `.env` and configure the provider and model settings.
-
-For local inference, configure Ollama and the model name:
+For a fresh installation, open `.env` and configure the chat model:
 
 ```dotenv
 AI_PROVIDER=ollama
-OLLAMA_CHAT_MODEL=qwen3:4b-openhands
+OLLAMA_CHAT_MODEL=qwen3:4b
+
 ```
 
-Make sure Ollama is running and the configured model is available locally.
+The repository's example configuration uses `qwen3:4b-openhands` as its default chat model. This is a custom local Ollama model used for the project's existing benchmark results; it is not a publicly pullable model tag. Use `qwen3:4b` for the reproducible fresh-install setup above.
 
-### 5. Start the API
+### Optional: Configure Nebius Token Factory
+
+The application also supports hosted inference through Nebius Token Factory.
+
+To use it, configure the following values in `.env`:
+
+```dotenv
+AI_PROVIDER=nebius
+NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1
+NEBIUS_API_KEY=your_nebius_api_key
+NEBIUS_CHAT_MODEL=your_nebius_model
+```
+
+Obtain an API key and select an available model through Nebius. Keep API credentials private and do not commit your `.env` file.
+
+### 6. Start the API
+
+From the repository root, activate the virtual environment if it is not already active, then run:
 
 ```powershell
 cd backend
@@ -179,8 +205,9 @@ uvicorn app.main:app --reload
 
 The API is available at:
 
-- `http://127.0.0.1:8000`
-- Interactive API documentation: `http://127.0.0.1:8000/docs`
+- API root: http://127.0.0.1:8000
+- Interactive API documentation: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/health
 
 ## API Endpoints
 
