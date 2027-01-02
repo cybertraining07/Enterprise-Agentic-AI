@@ -1,6 +1,7 @@
 ﻿
 import json
 import logging
+import re
 
 from pydantic import ValidationError
 
@@ -93,6 +94,68 @@ def _split_proposal_sentences(proposal_text: str) -> list[str]:
     return sentences
 
 
+def refers_to_missing_document(
+    evidence: str,
+    proposal_text: str,
+) -> bool:
+    """Check whether evidence refers to a document explicitly missing
+    from the original proposal.
+    """
+
+    if not isinstance(evidence, str) or not isinstance(proposal_text, str):
+        return False
+
+    missing_patterns = (
+        r"\bhas not been attached\b",
+        r"\bhas not been included\b",
+        r"\bhas not been supplied\b",
+        r"\bhas not been provided\b",
+        r"\bnot attached\b",
+        r"\bnot included\b",
+        r"\bnot supplied\b",
+        r"\bnot provided\b",
+        r"\bno .{0,100}\b(?:attached|included|supplied|provided)\b",
+    )
+
+    evidence_lower = evidence.lower()
+    proposal_lower = proposal_text.lower()
+
+    document_terms = (
+        "delivery log",
+        "delivery records",
+        "delivery report",
+        "iso 9001 certificate",
+        "certificate",
+        "price schedule",
+        "cost breakdown",
+        "pricing information",
+        "capacity assessment",
+        "staffing records",
+        "fulfilment records",
+        "fulfillment records",
+    )
+
+    referenced_documents = [
+        term for term in document_terms
+        if term in evidence_lower
+    ]
+
+    sentences = re.split(r"(?<=[.!?])\s+", proposal_lower)
+
+    for document in referenced_documents:
+        for sentence in sentences:
+            if document not in sentence:
+                continue
+
+            if any(
+                re.search(pattern, sentence)
+                for pattern in missing_patterns
+            ):
+                return True
+
+    return False
+
+
 class StructuredAnalysisError(ValueError):
     """Raised when the AI returns an invalid structured assessment."""
 
@@ -178,6 +241,31 @@ Examples:
 A marketing statement, promise, or general assertion is not
 automatically supporting evidence.
 
+IMPORTANT — SUPPLIER-REPORTED CLAIMS ARE NOT DOCUMENTARY EVIDENCE:
+
+- A supplier-reported figure, measurement, performance result,
+  or description of an internal record is relevant information,
+  but is not documentary evidence unless the underlying
+  material is actually included in the proposal.
+- Only material supplied and available for examination may
+  appear in supporting_evidence.
+- Never describe an unattached, unseen, or unexamined record
+  as supporting evidence.
+- When a supplier reports a figure from an unattached record,
+  describe it as supplier-reported information in
+  supplied_information. Do not describe it as an examined
+  delivery log, report, or verified record.
+- A contradiction between supplier-reported claims does not
+  establish that documentary evidence exists.
+- A claim contradicted only by an unattached or unseen record
+  must not be classified as Partially supported on that basis.
+- When relevant claims exist but no actual supporting
+  documentary evidence has been supplied, classify the
+  requirement as Insufficient evidence, unless other
+  meaningful supporting evidence is present.
+- Explicitly identify missing underlying records in
+  evidence_gap and missing_information.
+
 STEP 3 — CHECK FOR CONTRADICTIONS BEFORE CLASSIFICATION:
 
 Before assigning a status, check whether relevant information
@@ -185,26 +273,43 @@ supports the requirement but conflicts with another statement,
 record, figure, or document.
 
 CLASSIFICATION PRECEDENCE:
-- If meaningful, relevant evidence exists but is contradicted,
-  incomplete, ambiguous, or limited, classify as Partially supported.
-- Do not classify contradictory evidence as Insufficient evidence
-  merely because the evidence cannot be fully trusted.
-- If there is a relevant claim but no adequate supporting evidence
-  and no meaningful contradictory evidence, classify as
-  Insufficient evidence.
+
+- Contradictory documentary evidence: If actual supporting
+  material is included in the proposal but is contradicted,
+  incomplete, ambiguous, or limited, classify as
+  Partially supported.
+
+- Supplier-reported figures without underlying documents:
+  If conflicting figures or statements are reported by the
+  supplier but the underlying records are not supplied,
+  classify as Insufficient evidence. The conflicting claims
+  must be described in supplied_information and evidence_gap,
+  not supporting_evidence.
+
+- Do not treat a supplier's description of an unattached
+  internal record as documentary evidence.
+
+- If a relevant claim exists but no adequate supporting
+  evidence has been supplied, classify as Insufficient
+  evidence, even when the supplier makes conflicting
+  unsupported claims.
+
 - If the requirement is genuinely unaddressed, classify as
   Not demonstrated.
 
 Examples:
-- A 98% on-time delivery claim contradicted by a table showing
-  17% late deliveries: Partially supported.
-- A zero-defect claim contradicted by inspection records showing
-  defective units: Partially supported.
+- A 98% on-time delivery claim contradicted by a supplied
+  delivery table showing 17% late deliveries:
+  Partially supported.
+- A zero-defect claim contradicted by supplied inspection
+  records showing defective units: Partially supported.
+- A 99.9% delivery guarantee and a supplier-reported 92%
+  figure from an unattached internal log:
+  Insufficient evidence.
 - A regular-delivery promise without delivery records:
   Insufficient evidence.
 - No statement or evidence addressing financial stability:
   Not demonstrated.
-
 STEP 4 — ASSIGN EXACTLY ONE CLASSIFICATION:
 
 1. Supported:
@@ -388,8 +493,10 @@ CONTRADICTIONS:
 - Explain both sides of each material contradiction.
 - Do not arbitrarily choose one conflicting figure.
 - Recommend clarification or reconciliation.
-- Ensure contradictory evidence is reflected in the requirement
-  classification as Partially supported.
+- Classify contradictions as Partially supported only when
+  actual supporting documentary evidence is supplied.
+- Conflicting supplier-reported claims without underlying
+  documents remain Insufficient evidence.
 - Include the documentation or clarification needed to resolve
   material contradictions in missing_information.
 
@@ -643,8 +750,25 @@ For every requirement, perform these checks in order:
 
 1. Identify requirement-specific statements or information.
 2. Identify actual supporting evidence.
-3. Check for contradictions between relevant statements and records.
-4. Assign the classification according to the system instructions.
+
+IMPORTANT — SUPPLIER-REPORTED INFORMATION VS DOCUMENTARY EVIDENCE:
+
+- A supplier's statement that a record, measurement, performance
+  figure, certification, or assessment exists is a supplier-reported
+  claim, not proof that the underlying record or document was supplied.
+- Do not describe an unattached, unseen, or unexamined document as
+  supporting documentary evidence.
+- A numerical result reported by the supplier may be recorded as
+  supplier-reported information, but must not be presented as an
+  independently examined record.
+- When the underlying document is absent, explicitly identify it as
+  missing in evidence_gap and missing_information.
+- Use supplier-reported information to explain relevant claims and
+  contradictions, but distinguish it clearly from documentary evidence.
+- Only material actually provided in the proposal may be treated as
+  supplied documentary evidence.
+
+3. Check for contradictions between relevant statements and records..
 
 CLASSIFICATION REMINDERS:
 
@@ -752,7 +876,10 @@ FINAL CONSISTENCY CHECK:
 Check that:
 - Every supplied requirement appears exactly once and in order.
 - Every classification agrees with its explanation.
-- Contradictory evidence is classified Partially supported.
+- Contradictory documentary evidence is classified Partially
+  supported.
+- Conflicting supplier-reported claims without supplied
+  underlying records are classified Insufficient evidence.
 - Unrelated company background is not used to address a requirement.
 - supporting_evidence contains only actual supporting evidence.
 - evidence_gap accurately identifies the unresolved gap.
@@ -798,6 +925,52 @@ Human review must remain required and Pending.
 
         try:
             assessment = ProcurementStructuredAnalysis.model_validate(data)
+
+            # Deterministic safeguard: supplier-reported information
+            # explicitly identified as coming from unattached records
+            # is not documentary evidence.
+            for item in assessment.requirements_assessment:
+                original_evidence = item.supporting_evidence
+                valid_evidence = []
+
+                for evidence in original_evidence:
+                    evidence_lower = evidence.lower()
+
+                    is_supplier_reported = (
+                        "supplier-reported" in evidence_lower
+                        or "supplier reported" in evidence_lower
+                    )
+
+                    is_unattached = any(
+                        phrase in evidence_lower
+                        for phrase in (
+                            "not attached",
+                            "unattached",
+                            "not included",
+                            "not supplied",
+                            "not provided",
+                        )
+                    )
+                    if (
+                        (is_supplier_reported and is_unattached)
+                        or refers_to_missing_document(
+                            evidence,
+                            proposal_text,
+                        )
+                    ):
+                        logger.warning(
+                            "Excluded unsupported or missing-document "
+                            "evidence for requirement: %s",
+                            item.requirement,
+                        )
+                    else:
+                        valid_evidence.append(evidence)
+
+                if len(valid_evidence) != len(original_evidence):
+                    item.supporting_evidence = valid_evidence
+
+                    if not valid_evidence:
+                        item.status = "Insufficient evidence"
 
             # Validate the supplier identity before further processing.
             if assessment.supplier_name != supplier_name:

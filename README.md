@@ -1,507 +1,224 @@
-\# Enterprise Agentic AI
+# Enterprise Agentic AI
 
+An open-source, AI-powered procurement intelligence system designed to help organizations evaluate supplier proposals against business requirements.
 
+The system analyzes supplier submissions, identifies evidence gaps, highlights potential risks, and generates structured assessments for human review.
 
-An open-source AI-powered procurement intelligence system designed to help organizations evaluate supplier proposals against business requirements.
+**Project status:** Early-stage MVP — API-first, under active development.
 
-
-
-The system uses locally hosted language models to analyze supplier submissions, identify evidence gaps, highlight potential risks, and generate structured assessments for human review.
-
-
-
-\*\*Project status:\*\* Early-stage MVP — API-first, under active development.
-
-
-
-\## The Problem
-
-
+## The Problem
 
 Organizations evaluating suppliers often receive proposals containing broad promises but limited supporting evidence.
 
+Manually comparing proposals against procurement requirements can be time-consuming and inconsistent. Enterprise Agentic AI aims to make this process more structured, transparent, and evidence-focused.
 
+## Current Features
 
-Manually comparing these proposals against procurement requirements can be time-consuming and inconsistent.
+- Supplier proposal analysis against defined procurement requirements.
+- Structured procurement assessments using Pydantic models.
+- Requirement-level evidence classification.
+- Separation of supplier-reported information from supporting documentary evidence.
+- Identification of unsupported claims and evidence gaps.
+- Detection of missing supplier information and documents.
+- Identification of potential procurement risks.
+- Recommended follow-up actions and preliminary recommendations.
+- PDF, DOCX, and TXT proposal input support.
+- Local language-model inference through Ollama.
+- Optional Nebius AI provider integration.
+- Human review required for procurement assessments.
 
+The structured assessment includes requirement statuses, supplied information, supporting evidence, evidence gaps, supplier claims, missing information, risks, and recommended actions.
 
-
-Enterprise Agentic AI aims to make this process more structured, transparent, and evidence-focused.
-
-
-
-\## Current Features
-
-
-
-\- Supplier proposal analysis against procurement requirements.
-
-\- Structured procurement assessments using Pydantic.
-
-\- Evidence evaluation and identification of unsupported claims.
-
-\- Detection of missing supplier information.
-
-\- Identification of potential procurement risks.
-
-\- Recommended follow-up actions.
-
-\- PDF, DOCX, and TXT document uploads.
-
-\- Local AI inference using Ollama.
-
-\- Human review requirements for procurement decisions.
-
-
-
-\## Technology Stack
-
-
+## Technology Stack
 
 | Component | Technology |
-
 |---|---|
-
-| Backend | FastAPI |
-
+| Backend API | FastAPI |
 | Language | Python |
-
-| AI inference | Ollama |
-
-| Default local model | qwen3:4b-openhands |
-
+| Local inference | Ollama |
+| Local model configuration | qwen3:4b-openhands |
+| Optional hosted inference | Nebius AI |
 | Data validation | Pydantic |
-
 | HTTP client | HTTPX |
-
-| Document processing | PyMuPDF, python-docx |
-
+| PDF processing | pypdf |
+| DOCX processing | python-docx |
 | Testing | Pytest |
 
-
-
-\## Architecture
-
-
+## Architecture
 
 ```text
-
 Client
-
-&#x20; |
-
-&#x20; v
-
+  |
+  v
 FastAPI
-
-&#x20; |
-
-&#x20; +---- Chat API
-
-&#x20; |
-
-&#x20; +---- Procurement API
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;    Procurement Agent
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;     Ollama Service
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;    Local Language Model
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;  Structured Validation
-
-&#x20;         |
-
-&#x20;         v
-
-&#x20;  Procurement Assessment
-
+  |
+  +-- Chat API
+  |
+  +-- Procurement API
+         |
+         v
+  Structured Procurement Agent
+         |
+         v
+    Ollama Service
+         |
+         v
+  Local or Hosted Language Model
+         |
+         v
+  Structured Output Validation
+         |
+         v
+  Procurement Assessment
+         |
+         v
+  Human Review
 ```
 
+The procurement agent validates model-generated structured output and applies deterministic safeguards to selected evidence-classification cases. These safeguards complement model analysis; they do not replace human verification.
 
+## Getting Started
 
-\## Getting Started
+### Prerequisites
 
+- Python
+- Git
+- Ollama for local inference
+- A compatible Ollama model
 
+### 1. Clone the repository
 
-\### Prerequisites
-
-
-
-\- Python compatible with the dependencies in `backend/requirements.txt`
-
-\- \[Ollama](https://ollama.com/)
-
-\- Git
-
-
-
-\### 1. Clone the repository
-
-
-
-```bash
-
+```powershell
 git clone https://github.com/cybertraining07/Enterprise-Agentic-AI.git
-
 cd Enterprise-Agentic-AI
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
-
-Windows PowerShell:
-
-
+### 2. Create and activate a virtual environment
 
 ```powershell
-
-py -m venv .venv
-
-.\\.venv\\Scripts\\Activate.ps1
-
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-
-
-\### 3. Install dependencies
-
-
+### 3. Install backend dependencies
 
 ```powershell
-
-python -m pip install --upgrade pip
-
-python -m pip install -r backend\\requirements.txt
-
+pip install -r backend\requirements.txt
 ```
 
+### 4. Configure environment variables
 
-
-\### 4. Configure environment variables
-
-
+Copy the example environment file:
 
 ```powershell
-
 Copy-Item .env.example .env
-
 ```
 
+Review `.env` and configure the provider and model settings.
 
+For local inference, configure Ollama and the model name:
 
-Default configuration:
-
-
-
-```text
-
-APP\_NAME=Enterprise Agentic AI
-
-APP\_VERSION=0.1.0
-
-APP\_ENV=development
-
-DEBUG=true
-
-OLLAMA\_BASE\_URL=http://localhost:11434
-
-OLLAMA\_CHAT\_MODEL=qwen3:4b-openhands
-
-OLLAMA\_EMBEDDING\_MODEL=nomic-embed-text
-
-```
-
-
-
-\### 5. Configure Ollama
-
-
-
-The default chat model, `qwen3:4b-openhands`, is a locally configured model used during development. It is not guaranteed to be available as a public Ollama registry tag.
-
-
-
-If you do not have this model, install a compatible Ollama model and update `OLLAMA\_CHAT\_MODEL` in `.env` to match its installed name.
-
-
-
-For example, if you have installed `qwen3:4b-instruct`:
-
-
-
-```text
-
-OLLAMA\_CHAT\_MODEL=qwen3:4b-instruct
-
-```
-
-
-
-Check installed models:
-
-
-
-```powershell
-
-ollama list
-
-```
-
-
-
-The embedding model setting is reserved for planned retrieval functionality unless used by a future integration.
-
-### Optional: Configure Nebius Token Factory
-
-The application also supports Nebius Token Factory as an alternative cloud AI provider.
-
-Ollama remains the default provider. To use Nebius, update the following settings in your local `.env` file:
-
-```text
-AI_PROVIDER=nebius
-NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1
-NEBIUS_API_KEY=your_nebius_api_key
-NEBIUS_CHAT_MODEL=your_enabled_nebius_model
-```
-
-Replace the placeholder values with credentials and a model identifier available to your Nebius account.
-
-**Security:** Keep your API key in `.env`. Never commit API keys or publish them in source code, screenshots, or logs.
-
-To switch back to local inference:
-
-```text
+```dotenv
 AI_PROVIDER=ollama
+OLLAMA_CHAT_MODEL=qwen3:4b-openhands
 ```
 
-Nebius usage is subject to your account's available credits, billing arrangements, and model access.
+Make sure Ollama is running and the configured model is available locally.
 
-\### 6. Start the API
-
-
-
-From the repository root:
-
-
+### 5. Start the API
 
 ```powershell
-
 cd backend
-
 uvicorn app.main:app --reload
-
 ```
 
+The API is available at:
 
+- `http://127.0.0.1:8000`
+- Interactive API documentation: `http://127.0.0.1:8000/docs`
 
-Available endpoints:
-
-
-
-\- API root: http://127.0.0.1:8000/
-
-\- Health check: http://127.0.0.1:8000/health
-
-\- Interactive API documentation: http://127.0.0.1:8000/docs
-
-
-
-\## API Endpoints
-
-
+## API Endpoints
 
 | Method | Endpoint | Purpose |
-
 |---|---|---|
-
-| GET | `/` | API information |
-
+| GET | `/` | Root endpoint |
 | GET | `/health` | Health check |
-
-| POST | `/api/v1/chat` | Chat with the local AI service |
-
-| POST | `/api/v1/procurement/analyze` | Procurement proposal analysis |
-
+| POST | `/api/v1/chat` | Chat interface |
+| POST | `/api/v1/procurement/analyze` | Procurement analysis |
 | POST | `/api/v1/procurement/analyze-structured` | Structured procurement assessment |
+| POST | `/api/v1/procurement/analyze-document` | Document-based procurement analysis |
 
-| POST | `/api/v1/procurement/analyze-document` | Analyze an uploaded document |
+Refer to the interactive API documentation at `/docs` for request schemas and endpoint details.
 
+## Example Procurement Requirements
 
+A procurement assessment can evaluate requirements such as:
 
-\### Example procurement request
+1. Demonstrated reliable on-time delivery performance.
+2. Verified quality management certification.
+3. Transparent and documented pricing.
+4. Demonstrated capacity to fulfil at least 500 orders weekly.
 
+The agent evaluates the supplier's submitted proposal against these requirements and identifies where supporting evidence is missing or insufficient.
 
+## Evidence and Responsible AI
 
-POST `/api/v1/procurement/analyze-structured`
+The system is designed to distinguish supplier statements from evidence that can actually be examined in the submitted proposal.
 
+A supplier's assertion that a report, certificate, or record exists does not establish that the underlying document was provided or verified.
 
+The system:
 
-```json
+- Identifies evidence gaps and missing documentation.
+- Avoids treating selected supplier-reported claims as independently verified documentary evidence.
+- Produces structured assessments for review.
+- Requires human review before procurement decisions.
 
-{
+**The system does not autonomously approve suppliers, award contracts, or make purchasing decisions.**
 
-&#x20; "supplier\_name": "Northstar Office Supplies",
+Its output is decision support, not a substitute for procurement due diligence.
 
-&#x20; "requirements": "Consistent product quality, reliable delivery, competitive pricing and documented business references.",
+## Testing and Evaluation
 
-&#x20; "proposal\_text": "We supply office equipment and promise weekly deliveries. Our prices are competitive. We have several business customers. We do not include detailed pricing schedules, quality certifications, delivery performance records, or named customer references."
+The backend test suite currently contains **49 passing tests**.
 
-}
-
-```
-
-
-
-The response can include:
-
-
-
-\- Executive summary
-
-\- Requirement-by-requirement assessment
-
-\- Supplier claims
-
-\- Missing information
-
-\- Potential risks
-
-\- Recommended next steps
-
-\- Preliminary recommendation
-
-\- Overall evidence status
-
-\- Human review status
-
-
-
-See `/docs` for the complete API schemas.
-
-
-
-\## Running Tests
-
-
-
-From the repository root:
-
-
+Run the tests from the backend directory:
 
 ```powershell
-
-python -m pytest backend\\tests -v
-
+pytest -q
 ```
 
+A synthetic evidence-refinement benchmark was also run using the configured local Qwen model. In that test, the system correctly classified requirements with missing supporting documentation as insufficient evidence and retained the human-review requirement.
 
+This is an initial targeted benchmark, not a comprehensive evaluation of model accuracy or production performance.
 
-The current development test suite has 32 passing tests.
+## Current Limitations
 
+- The project is an early-stage MVP.
+- Assessment quality depends partly on the submitted proposal and language-model output.
+- Evidence safeguards cover defined cases and are not a substitute for comprehensive document verification.
+- Human review remains necessary.
+- A dedicated frontend is not currently included.
+- Future AGI evaluation integration is not yet documented as implemented.
 
+## Roadmap
 
-\## Responsible AI and Human Oversight
+- Future AGI evaluation and observability integration.
+- Expanded evidence-grounding and adversarial test coverage.
+- Retrieval-augmented generation (RAG).
+- Persistent procurement records and audit logging.
+- Multi-agent orchestration.
+- MCP integration.
+- Human approval workflows.
+- Dedicated frontend.
+- Docker deployment and hosting options.
 
-
-
-This project supports procurement analysis. It does not replace procurement professionals.
-
-
-
-\- AI-generated assessments may contain errors.
-
-\- Supplier claims must not automatically be treated as verified facts.
-
-\- Missing evidence should be identified, not invented.
-
-\- Recommendations are preliminary.
-
-\- Human review is required before procurement decisions are approved.
-
-\- The system does not autonomously purchase goods or award contracts.
-
-
-
-Avoid submitting confidential supplier or organizational information to untrusted deployments.
-
-
-
-\## Roadmap
-
-
-
-Planned development:
-
-
-
-\- \[ ] Improve procurement evaluation and validation.
-
-\- \[ ] Add retrieval-augmented generation (RAG).
-
-\- \[ ] Add persistent database storage.
-
-\- \[ ] Add evidence references and citations.
-
-\- \[ ] Introduce multi-agent orchestration.
-
-\- \[ ] Add Model Context Protocol (MCP) integrations.
-
-\- \[ ] Add approval workflows and role-based access control.
-
-\- \[ ] Add audit logging and evaluation metrics.
-
-\- \[ ] Build a React and TypeScript frontend.
-
-\- \[ ] Add Docker deployment and CI/CD.
-
-\- \[ ] Explore secure cloud deployment.
-
-
-
-These are planned features, not existing capabilities.
-
-
-
-\## Contributing
-
-
+## Contributing
 
 Contributions, bug reports, and suggestions are welcome.
 
+Please open an issue to discuss significant changes before submitting a pull request.
 
+## License
 
-Please open a GitHub issue to discuss significant changes before submitting a pull request.
-
-
-
-\## Repository
-
-
-
-https://github.com/cybertraining07/Enterprise-Agentic-AI
-
-
-
-An evolving open-source AI engineering project focused on enterprise automation, evidence-based analysis, and responsible agentic AI.
-
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

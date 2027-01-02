@@ -332,3 +332,90 @@ async def test_quote_correction_preserves_abbreviations_and_decimal_numbers():
     assert result.supplier_claims[0].source_quote == (
         "We provide weekly deliveries."
     )
+
+@pytest.mark.asyncio
+async def test_excludes_supplier_reported_unattached_evidence():
+    data = valid_response()
+    data["requirements_assessment"][0].update({
+        "status": "Partially supported",
+        "supporting_evidence": [
+            (
+                "Supplier-reported 92% on-time delivery "
+                "from an internal delivery log (not attached)."
+            )
+        ],
+    })
+
+    mock = MockOllama(json.dumps(data))
+    agent = StructuredProcurementAgent(ollama=mock)
+
+    result = await agent.analyze(
+        supplier_name="Northstar Office Supplies",
+        requirements="Reliable delivery",
+        proposal_text=(
+            "We report 92% on-time delivery from an internal "
+            "delivery log. The delivery log is not attached. "
+            "We promise weekly deliveries."
+        ),
+    )
+
+    assert result.requirements_assessment[0].supporting_evidence == []
+    assert result.requirements_assessment[0].status == (
+        "Insufficient evidence"
+    )
+
+
+@pytest.mark.asyncio
+async def test_preserves_supplier_reported_evidence_without_missing_marker():
+    data = valid_response()
+    data["requirements_assessment"][0].update({
+        "status": "Supported",
+        "supporting_evidence": [
+            "Supplier-reported 92% on-time delivery in the supplied delivery log."
+        ],
+    })
+
+    mock = MockOllama(json.dumps(data))
+    agent = StructuredProcurementAgent(ollama=mock)
+
+    result = await agent.analyze(
+        supplier_name="Northstar Office Supplies",
+        requirements="Reliable delivery",
+        proposal_text=(
+            "The supplied delivery log records 92% on-time delivery. "
+            "We promise weekly deliveries."
+        ),
+    )
+
+    assert len(result.requirements_assessment[0].supporting_evidence) == 1
+    assert result.requirements_assessment[0].status == "Supported"
+
+@pytest.mark.asyncio
+async def test_excludes_evidence_for_document_explicitly_missing_from_proposal():
+    data = valid_response()
+    data["requirements_assessment"][0].update({
+        "status": "Partially supported",
+        "supporting_evidence": [
+            "Internal 2025 delivery log showing 92% on-time delivery "
+            "across 1,000 orders."
+        ],
+    })
+
+    mock = MockOllama(json.dumps(data))
+    agent = StructuredProcurementAgent(ollama=mock)
+
+    result = await agent.analyze(
+        supplier_name="Northstar Office Supplies",
+        requirements="Reliable delivery",
+        proposal_text=(
+            "We guarantee 99.9% on-time delivery for all customer orders. "
+            "Our internal 2025 delivery log records 92% on-time delivery "
+            "across 1,000 orders. The delivery log has not been attached "
+            "to this proposal. We promise weekly deliveries."
+        ),
+    )
+
+    assert result.requirements_assessment[0].supporting_evidence == []
+    assert result.requirements_assessment[0].status == (
+        "Insufficient evidence"
+    )
