@@ -7,3 +7,4 @@ pytest-asyncio
 httpx
 pypdf
 python-docx
+opentelemetry-sdk
