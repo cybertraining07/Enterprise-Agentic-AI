@@ -178,14 +178,19 @@ The system:
 
 Its output is decision support, not a substitute for procurement due diligence.
 
-## Testing and Evaluation
+## ## Testing and Evaluation
 
-The backend test suite currently reports **49 passing tests** and one non-blocking deprecation warning.
+The backend test suite currently reports **49 passing tests** and **2 non-blocking deprecation warnings**.
 
-Run the tests from the backend directory:
+The warnings concern an unset `pytest-asyncio` fixture loop-scope configuration and Starlette's deprecated integration with `httpx` in `TestClient`. Neither warning currently causes test failures.
+
+Run the tests from the repository root:
 
 ```powershell
-pytest -q
+.\.venv\Scripts\Activate.ps1
+cd .\backend
+$env:PYTHONPATH = (Get-Location).Path
+python -m pytest -q
 ```
 
 An eight-case synthetic evidence-quality benchmark was run using the configured local Ollama model (`qwen3:4b-openhands`). All eight scenarios passed, covering supported, partially supported, insufficient evidence, and not demonstrated classifications.
@@ -197,6 +202,8 @@ Additional evaluation checks reported:
 - **5/5** injected defects detected by negative controls.
 
 The backend also includes local OpenTelemetry tracing for procurement analysis and LLM interactions. Future AGI platform export is not yet implemented.
+
+These are targeted evaluation results, not a comprehensive measure of model accuracy or production performance.
 
 For detailed results, benchmark scenarios, reproducibility instructions, tracing details, and limitations, see [Evaluation and Observability](docs/EVALUATION.md).
 
